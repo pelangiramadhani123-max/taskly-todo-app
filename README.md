@@ -32,14 +32,20 @@ Taskly adalah aplikasi manajemen tugas (Todo App) full-stack yang modern, respon
 Tampilan Aplikasi
 
 Landing Page (Halaman Depan)
+Halaman utama sebelum login dengan informasi fitur dan tombol CTA.
+
 | Desktop | Mobile |
 | :---: | :---: |
-| ![Landing Desktop](https://github.com/user-attachments/assets/6898c4de-056b-44b7-a8ad-447dd817c6f1) | ![Landing Mobile](https://github.com/user-attachments/assets/1147de89-6b8a-4a24-ac0e-e12e4776467d) |
+| ![Landing Desktop](https://github.com/user-attachments/assets/21e1903a-02a2-481a-92ab-535f25a09dd5) | ![Landing Mobile](https://github.com/user-attachments/assets/209870df-f7dd-4720-8b7c-c48d10f0ad61) |
+
+---
 
 Dashboard (Setelah Login)
+Halaman utama setelah login dengan daftar tugas, statistik, dan fitur manajemen.
+
 | Desktop | Mobile |
 | :---: | :---: |
-| ![Dashboard Desktop](https://github.com/user-attachments/assets/818ca4fa-901e-4338-a6c8-b3e03439ff0d) | ![Dashboard Mobile](https://github.com/user-attachments/assets/[GANTI_DENGAN_URL_YANG_BENAR]) |
+| ![Dashboard Desktop](https://github.com/user-attachments/assets/1fff88e0-d8db-4f91-9473-a0680b1359ff) | ![Dashboard Mobile](https://github.com/user-attachments/assets/b1c1f7aa-2f89-49c9-9fe9-c5ca8318c664) |
 
 ---
 
