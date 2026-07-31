@@ -1,0 +1,203 @@
+<!-- 
+     MODAL TAMBAH / EDIT TUGAS
+ -->
+<div
+  class="modal-overlay"
+  id="todoModal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Form tugas"
+>
+  <div class="modal-content">
+    <h2 class="modal-title" id="modalTitle">Tambah Tugas Baru</h2>
+    <form id="todoForm" onsubmit="return false;">
+      <!-- Judul Tugas -->
+      <div class="form-group">
+        <label class="form-label" for="todoTitleInput">Judul Tugas</label>
+        <input
+          class="form-input"
+          id="todoTitleInput"
+          type="text"
+          placeholder="Apa yang perlu dilakukan?"
+          maxlength="120"
+          required
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Deskripsi -->
+      <div class="form-group">
+        <label class="form-label">Deskripsi (Opsional)</label>
+        <textarea
+          id="todoDescription"
+          class="form-input"
+          rows="3"
+          placeholder="Detail tugas..."
+        ></textarea>
+      </div>
+
+      <!-- Prioritas & Kategori -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+        <div class="form-group">
+          <label class="form-label" for="todoPriority">Prioritas</label>
+          <select class="form-select" id="todoPriority">
+            <option value="rendah">Rendah</option>
+            <option value="sedang" selected>Sedang</option>
+            <option value="tinggi">Tinggi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="todoCategory">Kategori</label>
+          <select class="form-select" id="todoCategory">
+            <!-- Akan diisi oleh JavaScript (renderCategorySelect) -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Tenggat Waktu -->
+      <div class="form-group">
+        <label class="form-label" for="todoDueDate"
+          >Tenggat Waktu (Opsional)</label
+        >
+        <input
+          type="datetime-local"
+          class="form-date"
+          id="todoDueDate"
+          aria-label="Tenggat waktu"
+        />
+      </div>
+
+      <!-- ===== LAMPIRAN (FILE) ===== -->
+      <div class="form-group">
+        <label class="form-label" for="todoAttachment"
+          >Lampiran (Opsional)</label
+        >
+        <input
+          type="file"
+          id="todoAttachment"
+          class="form-input"
+          accept=".pdf,.doc,.docx,.jpg,.png,.txt"
+        />
+        <small style="color: var(--text-muted); font-size: 11px">
+          Maks: 5MB (PDF, DOC, JPG, PNG, TXT)
+        </small>
+      </div>
+
+      <!-- Tampilkan file yang sudah dilampirkan (saat edit) -->
+      <div id="currentAttachment" style="display: none; margin-top: 8px">
+        <span
+          class="todo-badge"
+          style="background: var(--accent-soft); color: var(--accent)"
+        >
+          📎
+          <a
+            href="#"
+            target="_blank"
+            style="color: inherit; text-decoration: none"
+            id="attachmentLink"
+            >file.pdf</a
+          >
+        </span>
+        <button
+          type="button"
+          onclick="removeAttachment()"
+          style="
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 8px;
+          "
+          aria-label="Hapus lampiran"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Hidden flag untuk menghapus lampiran -->
+      <input type="hidden" id="removeAttachmentFlag" value="false" />
+
+      <!-- Alarm -->
+      <label class="checkbox-wrapper" id="alarmWrapper">
+        <input type="checkbox" id="todoAlarm" />
+        <span class="checkbox-label">Aktifkan Alarm Notifikasi</span>
+      </label>
+
+      <!-- Tombol Aksi -->
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="app.closeModal()">
+          Batalkan
+        </button>
+        <button type="submit" class="btn-submit" id="modalSubmitBtn">
+          Simpan Tugas
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 
+     MODAL KONFIRMASI HAPUS
+ -->
+<div
+  class="modal-overlay"
+  id="confirmModal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Konfirmasi hapus"
+>
+  <div class="modal-content" style="max-width: 380px; text-align: center">
+    <div
+      style="
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--danger-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+      "
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="var(--danger)"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="3 6 5 6 21 6" />
+        <path
+          d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+        />
+      </svg>
+    </div>
+    <h2 class="modal-title" style="margin-bottom: 8px">Hapus Tugas?</h2>
+    <p
+      style="
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+        line-height: 1.5;
+      "
+      id="confirmText"
+    >
+      Tugas ini akan dihapus permanen.
+    </p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="app.closeConfirm()">Batalkan</button>
+      <button
+        class="btn-submit"
+        style="background: var(--danger)"
+        onclick="app.confirmDelete()"
+        id="confirmDeleteBtn"
+      >
+        Hapus
+      </button>
+    </div>
+  </div>
+</div>

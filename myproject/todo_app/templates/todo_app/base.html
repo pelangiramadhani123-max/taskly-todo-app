@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taskly — Todo App</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="{% static 'todo_app/img/logo.png' %}"
+    />
+    <link rel="stylesheet" href="{% static 'todo_app/css/styles.css' %}" />
+  </head>
+  <body>
+    <!-- Background -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ISI HALAMAN -->
+    {% block isi_konten %}{% endblock %}
+
+    <script>
+      window.djangoToken = "{{ user_token|default:'' }}";
+      window.TASKLY_LOGO_URL = "{% static 'todo_app/img/logo.png' %}";
+    </script>
+    <!-- JS -->
+    <script type="module" src="{% static 'todo_app/js/scripts.js' %}"></script>
+  </body>
+</html>

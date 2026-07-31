@@ -1,0 +1,103 @@
+<header class="app-header">
+  <div class="search-wrapper">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+    <input
+      class="search-input"
+      type="text"
+      id="searchInput"
+      placeholder="Cari tugas..."
+      autocomplete="off"
+      aria-label="Cari tugas"
+    />
+  </div>
+
+  <!-- TOMBOL TEMA -->
+  <button
+    class="icon-btn"
+    id="themeToggle"
+    onclick="app.toggleTheme()"
+    title="Ganti tema"
+    aria-label="Ganti tema"
+  >
+    <svg
+      id="themeIcon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    ></svg>
+  </button>
+
+  <button
+    class="btn-primary"
+    onclick="app.openAddModal()"
+    aria-label="Tambah tugas baru"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    >
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
+    Tambah
+  </button>
+  <button
+    class="icon-btn"
+    id="profileBtn"
+    onclick="app.showToast(`Logged in as ${app.user || 'User'}`, 'info')"
+    title="Profil"
+    aria-label="Profil"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </svg>
+  </button>
+
+  <!--  TOMBOL LOGOUT  -->
+  <button
+    class="icon-btn"
+    id="logoutBtn"
+    title="Keluar"
+    aria-label="Keluar"
+    style="color: var(--danger)"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <polyline points="16 17 21 12 16 7" />
+      <line x1="10" y1="12" x2="21" y2="12" />
+    </svg>
+  </button>
+
+  <!-- TOMBOL TAMBAH TUGAS -->
+</header>

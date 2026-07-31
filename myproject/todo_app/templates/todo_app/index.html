@@ -1,0 +1,113 @@
+{% extends "todo_app/base.html" %} {% block isi_konten %}
+
+<!-- Layout Utama -->
+<div class="app-wrapper">
+  {% include "todo_app/includes/_modals.html" %}
+  <!-- Sidebar Desktop -->
+  {% include "todo_app/includes/_sidebar.html" %}
+
+  <!-- Konten Utama -->
+  <main class="main-content" role="main">
+    <!-- Header -->
+    {% include "todo_app/includes/_header.html" %}
+
+    <!-- Salam -->
+    <div class="greeting" id="greetingText"></div>
+    <div class="date-text" id="dateText"></div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs" role="tablist" aria-label="Filter tugas">
+      <button
+        class="filter-tab active"
+        data-filter="all"
+        onclick="app.setFilter('all')"
+        role="tab"
+        aria-selected="true"
+      >
+        Semua
+      </button>
+      <button
+        class="filter-tab"
+        data-filter="active"
+        onclick="app.setFilter('active')"
+        role="tab"
+        aria-selected="false"
+      >
+        Aktif
+      </button>
+      <button
+        class="filter-tab"
+        data-filter="completed"
+        onclick="app.setFilter('completed')"
+        role="tab"
+        aria-selected="false"
+      >
+        Selesai
+      </button>
+    </div>
+
+    <!-- Category Chips (Mobile) -->
+    <div
+      class="category-chips"
+      id="categoryChips"
+      role="tablist"
+      aria-label="Filter kategori"
+    ></div>
+
+    <!-- Progress -->
+    <section class="progress-section" aria-label="Progress tugas">
+      <svg class="progress-ring" viewBox="0 0 44 44">
+        <circle class="progress-ring-bg" cx="22" cy="22" r="18" />
+        <circle
+          class="progress-ring-fill"
+          id="progressRingFill"
+          cx="22"
+          cy="22"
+          r="18"
+          stroke-dasharray="113.1"
+          stroke-dashoffset="113.1"
+        />
+      </svg>
+      <div class="progress-info">
+        <div class="progress-text" id="progressText">
+          0 dari 0 tugas selesai
+        </div>
+        <div class="progress-sub" id="progressSub">
+          Mulai selesaikan tugasmu
+        </div>
+      </div>
+    </section>
+
+    <!-- Todo List -->
+    <div class="todo-list" id="todoList" role="list"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" role="status">
+      <div class="empty-icon">
+        <div class="empty-circle">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+            />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="9" y1="15" x2="15" y2="15" />
+          </svg>
+        </div>
+      </div>
+      <div class="empty-title" id="emptyTitle">Belum ada tugas</div>
+      <div class="empty-desc" id="emptyDesc">
+        Tekan tombol tambah untuk mulai membuat daftar tugas baru.
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Bottom Navigation (Mobile) -->
+{% include "todo_app/includes/_bottom_nav.html" %} {% endblock %}

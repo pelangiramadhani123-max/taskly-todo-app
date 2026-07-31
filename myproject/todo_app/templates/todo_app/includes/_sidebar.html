@@ -1,0 +1,115 @@
+<aside class="sidebar" role="navigation" aria-label="Navigasi utama">
+  <div class="sidebar-logo">
+    <span class="logo-dot"></span>
+    Taskly
+  </div>
+
+  <nav>
+    <div class="sidebar-section-title">Menu</div>
+    <div
+      class="sidebar-nav-item active"
+      data-nav="all"
+      onclick="app.setNav('all')"
+      tabindex="0"
+      role="button"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </svg>
+      Semua Tugas
+      <span class="nav-count" id="navAllCount">0</span>
+    </div>
+    <div
+      class="sidebar-nav-item"
+      data-nav="today"
+      onclick="app.setNav('today')"
+      tabindex="0"
+      role="button"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+      Hari Ini
+      <span class="nav-count" id="navTodayCount">0</span>
+    </div>
+    <div
+      class="sidebar-nav-item"
+      data-nav="important"
+      onclick="app.setNav('important')"
+      tabindex="0"
+      role="button"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polygon
+          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+        />
+      </svg>
+      Penting
+      <span class="nav-count" id="navImportantCount">0</span>
+    </div>
+    <div
+      class="sidebar-nav-item"
+      data-nav="completed"
+      onclick="app.setNav('completed')"
+      tabindex="0"
+      role="button"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+      Selesai
+      <span class="nav-count" id="navCompletedCount">0</span>
+    </div>
+  </nav>
+
+  <div>
+    <div class="sidebar-section-title">Kategori</div>
+    <div id="sidebarCategories"></div>
+  </div>
+
+  <div class="sidebar-stats">
+    <div class="sidebar-section-title" style="margin-bottom: 4px">
+      Progres Hari Ini
+    </div>
+    <div class="progress-text" id="statsPercentText">0% selesai</div>
+    <div class="stats-bar-track">
+      <div class="stats-bar-fill" id="statsBarFill" style="width: 0%"></div>
+    </div>
+    <div style="font-size: 12px; color: var(--text-muted)" id="statsDetail">
+      0 dari 0 tugas
+    </div>
+  </div>
+</aside>

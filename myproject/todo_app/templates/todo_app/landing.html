@@ -1,0 +1,1247 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taskly - Kelola Tugas dengan Mudah</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="{% static 'todo_app/img/logo.png' %}"
+    />
+    <link rel="stylesheet" href="{% static 'todo_app/css/landing.css' %}" />
+  </head>
+  <body>
+    <!-- Background Blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!--  HEADER  -->
+    <header class="landing-header" id="navbar">
+      <div class="header-container">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span>Taskly</span>
+        </div>
+        <nav class="header-nav">
+          <a href="#features">Fitur</a>
+          <a href="#about">Tentang</a>
+        </nav>
+        <div class="header-actions">
+          <button class="btn btn-outline btn-sm" id="openLoginBtn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="width: 16px; height: 16px; margin-right: 6px"
+            >
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <polyline points="10 17 15 12 10 7" />
+              <line x1="15" y1="12" x2="3" y2="12" />
+            </svg>
+            Login
+          </button>
+          <button class="btn btn-primary btn-sm btn-glow" id="openRegisterBtn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="width: 16px; height: 16px; margin-right: 6px"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="8.5" cy="7" r="4" />
+              <line x1="20" y1="8" x2="20" y2="14" />
+              <line x1="23" y1="11" x2="17" y2="11" />
+            </svg>
+            Daftar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!--  HERO SLIDER  -->
+    <section class="hero">
+      <div class="hero-container">
+        <div class="hero-slider-track" id="heroSliderTrack">
+          <!-- Slide 1: Konten (Judul & Tombol) -->
+          <div class="hero-slide">
+            <div class="hero-content">
+              <h1>
+                Kelola Tugas Harianmu
+                <span class="gradient-text">Tanpa Ribet</span>
+              </h1>
+              <p>
+                Taskly membantu kamu mengorganisir tugas dengan kategori,
+                prioritas, dan tenggat waktu. Dapatkan notifikasi agar tidak ada
+                tugas yang terlewat.
+              </p>
+              <div class="hero-buttons">
+                <button
+                  class="btn btn-primary btn-large btn-glow"
+                  id="heroRegisterBtn"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    style="width: 20px; height: 20px; margin-right: 8px"
+                  >
+                    <path
+                      d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"
+                    />
+                    <path
+                      d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"
+                    />
+                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                  </svg>
+                  Mulai Sekarang
+                </button>
+                <button class="btn btn-outline btn-large" id="heroLoginBtn">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    style="width: 20px; height: 20px; margin-right: 8px"
+                  >
+                    <circle cx="7.5" cy="15.5" r="5.5" />
+                    <path d="m21 2-9.6 9.6" />
+                    <path d="m15.5 7.5 3 3L22 7l-3-3" />
+                  </svg>
+                  Login
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Mockup -->
+          <div class="hero-slide">
+            <div class="hero-visual">
+              <div class="mockup-wrapper">
+                <!-- Desktop Mockup -->
+                <div class="mockup-desktop">
+                  <aside class="mock-sidebar">
+                    <div class="mock-sidebar-logo">
+                      <span class="logo-dot"></span> Taskly
+                    </div>
+                    <div class="mock-sidebar-section">
+                      <div class="mock-sidebar-title">MENU</div>
+                      <div class="mock-sidebar-item active">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect x="3" y="3" width="7" height="7" rx="1" />
+                          <rect x="14" y="3" width="7" height="7" rx="1" />
+                          <rect x="3" y="14" width="7" height="7" rx="1" />
+                          <rect x="14" y="14" width="7" height="7" rx="1" />
+                        </svg>
+                        Semua Tugas <span class="mock-badge">2</span>
+                      </div>
+                      <div class="mock-sidebar-item">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        Hari Ini <span class="mock-badge">0</span>
+                      </div>
+                      <div class="mock-sidebar-item">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                          />
+                        </svg>
+                        Penting <span class="mock-badge">0</span>
+                      </div>
+                    </div>
+                    <div class="mock-sidebar-section">
+                      <div class="mock-sidebar-title">KATEGORI</div>
+                      <div class="mock-sidebar-item">
+                        <span
+                          class="mock-dot"
+                          style="background: #4da6ff"
+                        ></span>
+                        Pribadi <span class="mock-badge">1</span>
+                      </div>
+                      <div class="mock-sidebar-item">
+                        <span
+                          class="mock-dot"
+                          style="background: #a78bfa"
+                        ></span>
+                        Kerja <span class="mock-badge">0</span>
+                      </div>
+                    </div>
+                    <div class="mock-sidebar-stats">
+                      <div class="mock-sidebar-title">Progres Hari Ini</div>
+                      <div class="mock-stats-bar-track">
+                        <div
+                          class="mock-stats-bar-fill"
+                          style="width: 50%"
+                        ></div>
+                      </div>
+                      <div class="mock-stats-detail">1 dari 2 tugas</div>
+                    </div>
+                  </aside>
+
+                  <main class="mock-main">
+                    <div class="mock-header">
+                      <div class="mock-search">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="11" cy="11" r="8" />
+                          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <span>Cari tugas...</span>
+                      </div>
+                      <div class="mock-header-actions">
+                        <div class="mock-icon-btn">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path
+                              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                            />
+                          </svg>
+                        </div>
+                        <div class="mock-btn-primary">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                          >
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                          </svg>
+                          Tambah
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mock-greeting">
+                      <h2>Selamat Sore</h2>
+                      <p>Rabu, 29 Juli 2026</p>
+                    </div>
+
+                    <div class="mock-filter-tabs">
+                      <div class="mock-tab active">Semua</div>
+                      <div class="mock-tab">Aktif</div>
+                      <div class="mock-tab">Selesai</div>
+                    </div>
+
+                    <div class="mock-progress-section">
+                      <svg class="mock-progress-ring" viewBox="0 0 44 44">
+                        <circle
+                          class="mock-progress-bg"
+                          cx="22"
+                          cy="22"
+                          r="18"
+                        />
+                        <circle
+                          class="mock-progress-fill"
+                          cx="22"
+                          cy="22"
+                          r="18"
+                          stroke-dasharray="113.1"
+                          stroke-dashoffset="56.55"
+                        />
+                      </svg>
+                      <div class="mock-progress-info">
+                        <div class="mock-progress-text">
+                          1 dari 2 tugas selesai
+                        </div>
+                        <div class="mock-progress-sub">
+                          Mulai selesaikan tugasmu
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mock-todo-list">
+                      <div class="mock-todo-item priority-sedang">
+                        <div class="mock-todo-check"></div>
+                        <div class="mock-todo-body">
+                          <div class="mock-todo-title">Full stack</div>
+                          <div class="mock-todo-desc">
+                            tugas kelompok bikin aplikasi
+                          </div>
+                          <div class="mock-todo-meta">
+                            <span class="mock-badge-red">Terlewat: 28 Jul</span>
+                            <span class="mock-badge-green">Belajar</span>
+                            <span class="mock-badge-yellow">Sedang</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mock-todo-item priority-tinggi completed">
+                        <div class="mock-todo-check checked">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </div>
+                        <div class="mock-todo-body">
+                          <div class="mock-todo-title">Multiplatform</div>
+                          <div class="mock-todo-desc">flutter dan API</div>
+                          <div class="mock-todo-meta">
+                            <span class="mock-badge-gray">Hari ini</span>
+                            <span class="mock-badge-gray">Tanpa Kategori</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </main>
+                </div>
+
+                <!-- Mobile Mockup -->
+                <div class="mockup-phone">
+                  <div class="mock-screen">
+                    <div class="mock-header">
+                      <div class="mock-search">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          width="16"
+                          height="16"
+                        >
+                          <circle cx="11" cy="11" r="8" />
+                          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <span>Cari...</span>
+                      </div>
+                      <div
+                        class="mock-icon-btn"
+                        style="width: 32px; height: 32px"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          width="16"
+                          height="16"
+                        >
+                          <path
+                            d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div class="mock-greeting">
+                      <h3>Selamat Sore</h3>
+                      <p>Rabu, 29 Juli 2026</p>
+                    </div>
+
+                    <div class="mock-filter-tabs">
+                      <div class="mock-tab active">Semua</div>
+                      <div class="mock-tab">Aktif</div>
+                      <div class="mock-tab">Selesai</div>
+                    </div>
+
+                    <div class="mock-category-chips">
+                      <div class="mock-chip active">Semua</div>
+                      <div class="mock-chip">
+                        <span
+                          class="mock-dot"
+                          style="background: #4da6ff"
+                        ></span>
+                        Pribadi
+                      </div>
+                      <div class="mock-chip">
+                        <span
+                          class="mock-dot"
+                          style="background: #a78bfa"
+                        ></span>
+                        Kerja
+                      </div>
+                    </div>
+
+                    <div class="mock-progress-section">
+                      <svg class="mock-progress-ring" viewBox="0 0 44 44">
+                        <circle
+                          class="mock-progress-bg"
+                          cx="22"
+                          cy="22"
+                          r="18"
+                        />
+                        <circle
+                          class="mock-progress-fill"
+                          cx="22"
+                          cy="22"
+                          r="18"
+                          stroke-dasharray="113.1"
+                          stroke-dashoffset="56.55"
+                        />
+                      </svg>
+                      <div class="mock-progress-info">
+                        <div class="mock-progress-text">1 dari 2 selesai</div>
+                      </div>
+                    </div>
+
+                    <div class="mock-todo-list">
+                      <div class="mock-todo-item priority-sedang">
+                        <div class="mock-todo-check"></div>
+                        <div class="mock-todo-body">
+                          <div class="mock-todo-title">Full stack</div>
+                          <div class="mock-todo-meta">
+                            <span class="mock-badge-red">Terlewat</span>
+                            <span class="mock-badge-green">Belajar</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mock-todo-item priority-tinggi completed">
+                        <div class="mock-todo-check checked">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </div>
+                        <div class="mock-todo-body">
+                          <div class="mock-todo-title">Multiplatform</div>
+                          <div class="mock-todo-meta">
+                            <span class="mock-badge-gray">Hari ini</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mock-fab">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                      >
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                      </svg>
+                    </div>
+                    <div class="mock-bottom-nav">
+                      <div class="mock-nav-item active">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect x="3" y="3" width="7" height="7" rx="1" />
+                          <rect x="14" y="3" width="7" height="7" rx="1" />
+                          <rect x="3" y="14" width="7" height="7" rx="1" />
+                          <rect x="14" y="14" width="7" height="7" rx="1" />
+                        </svg>
+                        <small>Semua</small>
+                      </div>
+                      <div class="mock-nav-item">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <line x1="12" y1="8" x2="12" y2="12" />
+                          <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <small>Aktif</small>
+                      </div>
+                      <div class="mock-nav-item">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                          <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                        <small>Selesai</small>
+                      </div>
+                      <div class="mock-nav-item">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect
+                            x="3"
+                            y="3"
+                            width="18"
+                            height="18"
+                            rx="2"
+                            ry="2"
+                          />
+                          <line x1="12" y1="8" x2="12" y2="16" />
+                          <line x1="8" y1="12" x2="16" y2="12" />
+                        </svg>
+                        <small>Kategori</small>
+                      </div>
+                      <div class="mock-nav-item">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                          />
+                        </svg>
+                        <small>Tema</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Floating Cards -->
+                <div class="floating-card card-1">
+                  <span class="icon green">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      width="16"
+                      height="16"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span>5 tugas selesai</span>
+                </div>
+                <div class="floating-card card-2">
+                  <span class="icon yellow">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      width="16"
+                      height="16"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                  </span>
+                  <span>2 tenggat hari ini</span>
+                </div>
+                <div class="floating-card card-3">
+                  <span class="icon blue">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      width="16"
+                      height="16"
+                    >
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                  </span>
+                  <span>Alarm aktif</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Dots Navigation (Tengah Bawah) -->
+      <div class="hero-slider-dots">
+        <button
+          class="hero-dot active"
+          data-slide="0"
+          aria-label="Tampilan Konten"
+        ></button>
+        <button
+          class="hero-dot"
+          data-slide="1"
+          aria-label="Tampilan Mockup"
+        ></button>
+      </div>
+    </section>
+
+    <!--  FEATURES  -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Fitur Unggulan</span>
+          <h2 class="section-title">
+            Kenapa Harus <span class="gradient-text">Taskly?</span>
+          </h2>
+          <p class="section-desc">
+            Semua yang kamu butuhkan untuk mengelola tugas dengan lebih baik
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon organize">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                <path
+                  d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                />
+              </svg>
+            </div>
+            <h3>Organisir Tugas</h3>
+            <p>Buat dan kelola tugas dengan kategori dan prioritas</p>
+          </div>
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon reminder">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+            </div>
+            <h3>Pengingat & Alarm</h3>
+            <p>Atur tenggat waktu dan dapatkan notifikasi</p>
+          </div>
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon theme">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                <path
+                  d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
+                />
+              </svg>
+            </div>
+            <h3>Tema Gelap/Terang</h3>
+            <p>Nyaman di mata dengan mode dark/light</p>
+          </div>
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon mobile">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                <path d="M12 18h.01" />
+              </svg>
+            </div>
+            <h3>Responsif</h3>
+            <p>Dapat diakses dari desktop, tablet, maupun smartphone</p>
+          </div>
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon chart">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="12" x2="12" y1="20" y2="10" />
+                <line x1="18" x2="18" y1="20" y2="4" />
+                <line x1="6" x2="6" y1="20" y2="16" />
+              </svg>
+            </div>
+            <h3>Tracking Progres</h3>
+            <p>Pantau perkembangan tugas dengan progress bar</p>
+          </div>
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon sync">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              </svg>
+            </div>
+            <h3>Sinkronisasi</h3>
+            <p>Data tersimpan aman di server, akses dari mana saja</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  ABOUT  -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="
+                width: 14px;
+                height: 14px;
+                vertical-align: middle;
+                margin-right: 4px;
+              "
+            >
+              <path
+                d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"
+              />
+            </svg>
+            Tentang
+          </span>
+          <h2 class="section-title">
+            Dibangun dengan <span class="gradient-text">Teknologi Modern</span>
+          </h2>
+          <p class="section-desc">
+            Taskly dibangun untuk memberikan pengalaman terbaik
+          </p>
+        </div>
+
+        <!-- Layout 2 Kolom: Deskripsi & Tech Stack -->
+        <div
+          class="about-grid"
+          style="
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            text-align: left;
+          "
+        >
+          <div class="about-content">
+            <p style="font-size: 18px; line-height: 1.8; margin-bottom: 24px">
+              Taskly adalah aplikasi manajemen tugas (Todo App) yang dibangun
+              dengan arsitektur <strong>Full-Stack</strong>. Kami menggunakan
+              <strong>Django</strong> yang andal sebagai backend dan
+              <strong>JavaScript Native</strong> yang cepat sebagai frontend,
+              memastikan aplikasi berjalan ringan, aman, dan mudah digunakan.
+            </p>
+            <p
+              style="
+                font-size: 16px;
+                color: var(--text-secondary);
+                line-height: 1.6;
+              "
+            >
+              Fokus kami adalah kesederhanaan dan fungsionalitas, membantu Anda
+              fokus pada apa yang benar-benar penting: menyelesaikan tugas.
+            </p>
+          </div>
+
+          <div
+            class="tech-stack-wrapper"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px;
+              justify-content: center;
+            "
+          >
+            <span class="tech-tag">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="width: 16px; height: 16px"
+              >
+                <path
+                  d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                />
+              </svg>
+              Django
+            </span>
+            <span class="tech-tag">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="width: 16px; height: 16px"
+              >
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              REST API
+            </span>
+            <span class="tech-tag">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="width: 16px; height: 16px"
+              >
+                <path d="M12 2a10 10 0 1 0 10 10H12V2z" />
+                <path d="M12 2a10 10 0 0 1 10 10" />
+              </svg>
+              JavaScript
+            </span>
+            <span class="tech-tag">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="width: 16px; height: 16px"
+              >
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+              SQLite
+            </span>
+            <span class="tech-tag">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="width: 16px; height: 16px"
+              >
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                <path
+                  d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
+                />
+              </svg>
+              CSS3
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  CTA  -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-content">
+          <h2>
+            Siap untuk
+            <span class="gradient-text">Produktivitas Maksimal?</span>
+          </h2>
+          <p>
+            Mulai gunakan Taskly sekarang dan rasakan pengalaman mengelola tugas
+            yang lebih baik.
+          </p>
+          <button
+            class="btn btn-primary btn-large btn-glow"
+            id="ctaRegisterBtn"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="width: 20px; height: 20px; margin-right: 8px"
+            >
+              <path
+                d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"
+              />
+              <path
+                d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"
+              />
+              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+            </svg>
+            Mulai Sekarang — Gratis!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!--  FOOTER  -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-links">
+          <a href="#features">Fitur</a>
+          <a href="#about">Tentang</a>
+          <a href="#">Blog</a>
+          <a href="#">Kebijakan Privasi</a>
+        </div>
+        <p>
+          &copy; 2026 Taskly. Dibuat dengan
+          <svg
+            viewBox="0 0 24 24"
+            fill="#ff6b9d"
+            stroke="none"
+            style="
+              width: 16px;
+              height: 16px;
+              vertical-align: middle;
+              margin: 0 4px;
+            "
+          >
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+            />
+          </svg>
+          oleh Tim Taskly
+        </p>
+      </div>
+    </footer>
+
+    <!--  MODAL AUTH  -->
+    <div id="authModal" class="modal-overlay">
+      <div class="modal-content">
+        <button id="closeAuthModalBtn">&times;</button>
+
+        <!-- LOGIN FORM -->
+        <div id="loginFormContainer">
+          <h2 class="modal-title">Sign In</h2>
+
+          <!--  PESAN ERROR KHUSUS GOOGLE LOGIN (Muncul otomatis via JS) -->
+          <div
+            id="googleLoginError"
+            class="modal-error-message"
+            style="
+              display: none;
+              background: rgba(255, 92, 92, 0.1);
+              border: 1px solid #ff5c5c;
+              color: #ff5c5c;
+              padding: 12px 16px;
+              border-radius: 10px;
+              font-size: 13px;
+              text-align: center;
+              margin-bottom: 20px;
+              line-height: 1.5;
+            "
+          >
+            Akun dengan email Google ini belum terdaftar di Taskly. Silakan
+            <a
+              href="#"
+              id="errorToRegisterLink"
+              style="
+                color: #ff5c5c;
+                font-weight: 700;
+                text-decoration: underline;
+              "
+              >Daftar (Sign Up)</a
+            >
+            terlebih dahulu.
+          </div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                class="form-input"
+                placeholder="masukkan@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-input"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <div class="form-links">
+              <a href="#" class="form-link" id="forgotPasswordLink"
+                >Forgot password?</a
+              >
+              <a href="#" class="form-link" id="toRegisterLink">Sign up</a>
+            </div>
+
+            <button type="submit" class="btn btn-submit btn-block">
+              Sign In
+            </button>
+          </form>
+
+          <div class="social-login">
+            <div class="divider">
+              <span>or continue with</span>
+            </div>
+            <button type="button" class="btn btn-google" id="googleLoginBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path
+                  fill="#4285F4"
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                />
+              </svg>
+              Masuk dengan Google
+            </button>
+          </div>
+        </div>
+
+        <!-- REGISTER FORM (Hidden by default) -->
+        <div id="registerFormContainer" style="display: none">
+          <h2 class="modal-title">Sign Up</h2>
+          <form id="registerForm">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input
+                type="email"
+                id="registerEmail"
+                class="form-input"
+                placeholder="masukkan@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Username</label>
+              <input
+                type="text"
+                id="registerUsername"
+                class="form-input"
+                placeholder="username"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input
+                type="password"
+                id="registerPassword"
+                class="form-input"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirm Password</label>
+              <input
+                type="password"
+                id="registerPassword2"
+                class="form-input"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-submit btn-block">
+              Sign Up
+            </button>
+          </form>
+
+          <div class="social-login">
+            <div
+              class="form-links"
+              style="justify-content: center; margin-bottom: 16px"
+            >
+              <span style="color: var(--text-muted); font-size: 13px"
+                >Already have an account?</span
+              >
+              <a href="#" class="form-link" id="toLoginLink">Sign in</a>
+            </div>
+
+            <div class="divider">
+              <span>or continue with</span>
+            </div>
+            <button type="button" class="btn btn-google" id="googleRegisterBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path
+                  fill="#4285F4"
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                />
+              </svg>
+              Masuk dengan Google
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--  FORGOT PASSWORD MODAL  -->
+    <div id="forgotPasswordModal" class="modal-overlay">
+      <div class="modal-content">
+        <button
+          id="closeForgotPasswordModal"
+          style="
+            background: transparent !important;
+            border: none;
+            color: var(--text-primary, #333);
+            font-size: 28px;
+            cursor: pointer;
+            padding: 8px 12px;
+            position: absolute;
+            right: 16px;
+            top: 12px;
+            transition: all 0.3s ease;
+            line-height: 1;
+          "
+        >
+          &times;
+        </button>
+        <h2 class="modal-title">Reset Password</h2>
+        <p
+          style="
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 24px;
+            text-align: center;
+          "
+        >
+          Masukkan email Anda dan kami akan mengirimkan link reset password.
+        </p>
+        <form id="forgotPasswordForm">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input
+              type="email"
+              id="forgotEmail"
+              class="form-input"
+              placeholder="masukkan@email.com"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-submit btn-block">
+            Kirim Link Reset
+          </button>
+        </form>
+        <div style="text-align: center; margin-top: 16px">
+          <a href="#" class="form-link" id="backToLoginLink"
+            >Kembali ke Login</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'todo_app/js/landing.js' %}"></script>
+  </body>
+</html>
