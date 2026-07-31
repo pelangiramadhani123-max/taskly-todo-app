@@ -34,12 +34,12 @@ Tampilan Aplikasi
 Landing Page (Halaman Depan)
 | Desktop | Mobile |
 | :---: | :---: |
-| ![Landing Desktop](https://github.com/user-attachments/assets/8e8dd72c-64cb-486b-960f-3b935772c75e) | ![Landing Mobile](https://github.com/user-attachments/assets/f94aeb67-7093-413e-b797-388f9d347119) |
+| ![Landing Desktop](https://github.com/user-attachments/assets/6898c4de-056b-44b7-a8ad-447dd817c6f1) | ![Landing Mobile](https://github.com/user-attachments/assets/1147de89-6b8a-4a24-ac0e-e12e4776467d) |
 
 Dashboard (Setelah Login)
 | Desktop | Mobile |
 | :---: | :---: |
-| ![Dashboard Desktop](https://github.com/user-attachments/assets/0d82b100-50ff-4962-bf95-1429380bd5f0) | ![Dashboard Mobile](https://github.com/user-attachments/assets/23a10911-8df4-4bf7-8b60-75cac23244cb) 
+| ![Dashboard Desktop](https://github.com/user-attachments/assets/818ca4fa-901e-4338-a6c8-b3e03439ff0d) | ![Dashboard Mobile](https://github.com/user-attachments/assets/[GANTI_DENGAN_URL_YANG_BENAR]) |
 
 ---
 
