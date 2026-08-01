@@ -32,14 +32,20 @@ Taskly adalah aplikasi manajemen tugas (Todo App) full-stack yang modern, respon
 Tampilan Aplikasi
 
 Landing Page (Halaman Depan)
+Halaman utama sebelum login dengan informasi fitur dan tombol CTA.
+
 | Desktop | Mobile |
 | :---: | :---: |
-| ![Landing Desktop](https://github.com/user-attachments/assets/8e8dd72c-64cb-486b-960f-3b935772c75e) | ![Landing Mobile](https://github.com/user-attachments/assets/f94aeb67-7093-413e-b797-388f9d347119) |
+| ![Landing Desktop](https://github.com/user-attachments/assets/21e1903a-02a2-481a-92ab-535f25a09dd5) | ![Landing Mobile](https://github.com/user-attachments/assets/209870df-f7dd-4720-8b7c-c48d10f0ad61) |
+
+---
 
 Dashboard (Setelah Login)
+Halaman utama setelah login dengan daftar tugas, statistik, dan fitur manajemen.
+
 | Desktop | Mobile |
 | :---: | :---: |
-| ![Dashboard Desktop](https://github.com/user-attachments/assets/0d82b100-50ff-4962-bf95-1429380bd5f0) | ![Dashboard Mobile](https://github.com/user-attachments/assets/23a10911-8df4-4bf7-8b60-75cac23244cb) 
+| ![Dashboard Desktop](https://github.com/user-attachments/assets/1fff88e0-d8db-4f91-9473-a0680b1359ff) | ![Dashboard Mobile](https://github.com/user-attachments/assets/b1c1f7aa-2f89-49c9-9fe9-c5ca8318c664) |
 
 ---
 
@@ -64,6 +70,7 @@ source venv/bin/activate
 
 3. Install Dependencies
 ```bash
+cd myproject
 pip install -r requirements.txt
 
 4. Konfigurasi Environment Variables
