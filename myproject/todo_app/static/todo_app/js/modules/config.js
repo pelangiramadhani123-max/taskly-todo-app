@@ -1,4 +1,5 @@
-export const API_BASE = "http://127.0.0.1:8000/api/";
+export const API_BASE = window.location.origin + "/api/";
+
 export const DEFAULT_CATEGORIES = [
   { name: "Pribadi", color: "#4DA6FF" },
   { name: "Kerja", color: "#A78BFA" },

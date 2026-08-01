@@ -309,7 +309,7 @@ class TodoApp {
             return;
           }
           try {
-            const res = await fetch("http://127.0.0.1:8000/api/login/", {
+            const res = await fetch(window.location.origin + "/api/login/", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ email, password }),
@@ -341,7 +341,7 @@ class TodoApp {
             return;
           }
           try {
-            const res = await fetch("http://127.0.0.1:8000/api/register/", {
+            const res = await fetch(window.location.origin + "/api/register/", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ username, email, password, password2 }),
@@ -383,7 +383,7 @@ class TodoApp {
 
   async doLogout() {
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/logout/", {
+      const response = await fetch(window.location.origin + "/api/logout/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

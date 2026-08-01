@@ -1,9 +1,7 @@
-// KONFIGURASI GLOBAL
-const API_BASE = "http://127.0.0.1:8000/api/";
+const API_BASE = window.location.origin + "/api/";
 
 // NAVBAR SCROLL EFFECT
 const navbar = document.getElementById("navbar");
-
 window.addEventListener("scroll", () => {
   if (window.scrollY > 50) {
     navbar.classList.add("scrolled");
@@ -13,7 +11,6 @@ window.addEventListener("scroll", () => {
 });
 
 // SCROLL ANIMATION
-
 function animateOnScroll() {
   const elements = document.querySelectorAll(".animate-on-scroll");
   const observer = new IntersectionObserver(
@@ -26,11 +23,10 @@ function animateOnScroll() {
     },
     { threshold: 0.15 },
   );
-
   elements.forEach((el) => observer.observe(el));
 }
 
-// HERO SLIDER (GESER 1 KALI SAAT LOAD)
+// HERO SLIDER
 let currentHeroSlide = 0;
 const heroTrack = document.getElementById("heroSliderTrack");
 const heroDots = document.querySelectorAll(".hero-dot");
@@ -39,7 +35,6 @@ let autoSlideTimeout;
 function goToHeroSlide(index) {
   currentHeroSlide = index;
   heroTrack.style.transform = `translateX(-${index * 50}%)`;
-
   heroDots.forEach((dot, i) => {
     dot.classList.toggle("active", i === index);
   });
@@ -77,46 +72,38 @@ function closeModal() {
   modal.classList.remove("show");
 }
 
-// EVENT BINDING (MODAL TRIGGERS)
+// EVENT BINDING
 document.getElementById("openLoginBtn").addEventListener("click", () => {
   showLogin();
   modal.classList.add("show");
 });
-
 document.getElementById("openRegisterBtn").addEventListener("click", () => {
   showRegister();
   modal.classList.add("show");
 });
-
 document.getElementById("heroLoginBtn").addEventListener("click", () => {
   showLogin();
   modal.classList.add("show");
 });
-
 document.getElementById("heroRegisterBtn").addEventListener("click", () => {
   showRegister();
   modal.classList.add("show");
 });
-
 document.getElementById("ctaRegisterBtn").addEventListener("click", () => {
   showRegister();
   modal.classList.add("show");
 });
-
 document
   .getElementById("closeAuthModalBtn")
   .addEventListener("click", closeModal);
-
 document.getElementById("toRegisterLink").addEventListener("click", (e) => {
   e.preventDefault();
   showRegister();
 });
-
 document.getElementById("toLoginLink").addEventListener("click", (e) => {
   e.preventDefault();
   showLogin();
 });
-
 modal.addEventListener("click", (e) => {
   if (e.target === modal) closeModal();
 });
@@ -139,7 +126,6 @@ document.getElementById("forgotPasswordLink").addEventListener("click", (e) => {
   e.preventDefault();
   openForgotPasswordModal();
 });
-
 document.getElementById("backToLoginLink").addEventListener("click", (e) => {
   e.preventDefault();
   closeForgotPasswordModal();
@@ -162,7 +148,6 @@ if (forgotPasswordModal) {
 if (forgotPasswordForm) {
   forgotPasswordForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-
     const email = document.getElementById("forgotEmail").value.trim();
     const submitBtn = forgotPasswordForm.querySelector("button[type='submit']");
     const originalBtnText = submitBtn.textContent;
@@ -176,13 +161,11 @@ if (forgotPasswordForm) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-
       const data = await res.json();
-
       if (res.ok) {
         alert(
           data.message +
-            "\n\n(Cek terminal Django Anda untuk melihat link reset password)",
+            "\n\n(Cek email Anda untuk melihat link reset password)",
         );
         closeForgotPasswordModal();
       } else {
@@ -201,7 +184,6 @@ if (forgotPasswordForm) {
 // LOGIN FORM SUBMIT
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value.trim();
 
@@ -212,7 +194,6 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
       body: JSON.stringify({ email, password }),
     });
     const data = await res.json();
-
     if (res.ok && data.token) {
       localStorage.setItem("token", data.token);
       closeModal();
@@ -226,12 +207,10 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 });
 
 // REGISTER FORM SUBMIT
-
 document
   .getElementById("registerForm")
   .addEventListener("submit", async (e) => {
     e.preventDefault();
-
     const email = document.getElementById("registerEmail").value.trim();
     const username = document.getElementById("registerUsername").value.trim();
     const password = document.getElementById("registerPassword").value.trim();
@@ -249,7 +228,6 @@ document
         body: JSON.stringify({ username, email, password, password2 }),
       });
       const data = await res.json();
-
       if (res.ok && data.token) {
         localStorage.setItem("token", data.token);
         closeModal();
@@ -262,9 +240,9 @@ document
     }
   });
 
-// GOOGLE LOGIN
-function handleGoogleLogin() {
-  window.location.href = "http://127.0.0.1:8000/login/google-oauth2/";
+function handleGoogleLogin(e) {
+  if (e) e.preventDefault(); // Mencegah default link behavior
+  window.location.href = window.location.origin + "/login/google-oauth2/";
 }
 
 document
@@ -277,30 +255,20 @@ document
 // INIT & GOOGLE ERROR HANDLER
 window.addEventListener("load", () => {
   animateOnScroll();
-
-  // CEK APAKAH ADA PARAMETER ERROR DARI GOOGLE LOGIN
   const urlParams = new URLSearchParams(window.location.search);
-
   console.log(" [DEBUG JS] URL Params saat ini:", urlParams.toString());
 
   if (urlParams.get("google_error") === "unregistered") {
     console.log(" [DEBUG JS] Parameter error terdeteksi! Membuka modal...");
-
-    // Buka Modal Login
     showLogin();
     modal.classList.add("show");
-
-    // Tampilkan pesan error di dalam modal
     const errorDiv = document.getElementById("googleLoginError");
     if (errorDiv) {
       errorDiv.style.display = "block";
     }
-
-    // Bersihkan URL agar pesan tidak muncul lagi saat user refresh halaman
     window.history.replaceState({}, document.title, window.location.pathname);
   }
 
-  // 2. AUTO HIDE DJANGO MESSAGES (Notifikasi di atas)
   const messages = document.querySelectorAll(".alert-message");
   messages.forEach((msg) => {
     setTimeout(() => {
@@ -308,20 +276,17 @@ window.addEventListener("load", () => {
       msg.style.opacity = "0";
       msg.style.transform = "translateY(-20px)";
       setTimeout(() => msg.remove(), 500);
-    }, 6000); // Hilang setelah 6 detik
+    }, 6000);
   });
 });
 
-// 3. EVENT LISTENER: Jika user klik "Daftar" di dalam pesan error Google
 document.addEventListener("DOMContentLoaded", () => {
   const errorToRegisterLink = document.getElementById("errorToRegisterLink");
   if (errorToRegisterLink) {
     errorToRegisterLink.addEventListener("click", (e) => {
       e.preventDefault();
-      // Sembunyikan pesan error
       const errorDiv = document.getElementById("googleLoginError");
       if (errorDiv) errorDiv.style.display = "none";
-      // Pindah ke tab Register
       showRegister();
     });
   }
